@@ -1,68 +1,75 @@
-import React from 'react';
-import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Mail,
-  Phone,
-  MapPin
-} from 'lucide-react';
+import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import logo from '../assets/logo.png';
 
 const Footer = () => {
   return (
-    <footer className="mt-20 text-black bg-white border-t border-gray-200 dark:bg-gray-900 dark:text-white dark:border-gray-700">
-      <div className="grid gap-10 px-6 py-12 mx-auto max-w-7xl md:grid-cols-3">
-        {/* Contact Details */}
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">Contact Us</h3>
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <Mail size={16} /> support@example.com
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone size={16} /> +1 234 567 890
-            </li>
-            <li className="flex items-center gap-2">
-              <MapPin size={16} /> 123 Main Street, City, Country
-            </li>
-          </ul>
+    <footer className="pt-10 pb-6 mt-10 text-gray-300 bg-gray-900">
+      <div className="max-w-6xl px-4 mx-auto text-center">
+
+        {/* Nav Links */}
+        <div className="flex flex-wrap justify-center gap-10 mb-6 text-sm font-medium">
+          <a href="#" className="hover:text-white">Home</a>
+          <a href="#" className="hover:text-white">About Us</a>
+          <a href="#" className="hover:text-white">Contact Us</a>
+          <a href="#" className="hover:text-white">Policy</a>
+          <a href="#" className="hover:text-white">Pages</a>
         </div>
 
-        {/* Terms & Links */}
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">Links</h3>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a href="#" className="hover:text-green-600">Terms & Conditions</a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-green-600">Privacy Policy</a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-green-600">Support</a>
-            </li>
-          </ul>
+        {/* Logo + Name */}
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <img src={logo} alt="Room Logo" className="w-6 h-6" />
+          <h1 className="text-2xl font-semibold text-white">Room</h1>
         </div>
 
-        {/* Social Media */}
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">Follow Us</h3>
-          <div className="flex gap-4">
-            <a href="#" aria-label="Facebook" className="hover:text-blue-600">
-              <Facebook size={20} />
-            </a>
-            <a href="#" aria-label="Twitter" className="hover:text-sky-500">
-              <Twitter size={20} />
-            </a>
-            <a href="#" aria-label="Instagram" className="hover:text-pink-500">
-              <Instagram size={20} />
-            </a>
-          </div>
-        </div>
-      </div>
+        {/* Tagline */}
+        <p className="mb-4 text-sm text-gray-400">Find You Best Mate</p>
 
-      <div className="py-4 text-xs text-center border-t border-gray-200 dark:border-gray-700">
-        © {new Date().getFullYear()} Room. All rights reserved.
+        {/* Social Icons with Links */}
+        <div className="flex justify-center gap-6 mb-6 text-xl">
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-blue-500"
+            aria-label="Facebook"
+          >
+            <FaFacebookF />
+          </a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-pink-500"
+            aria-label="Instagram"
+          >
+            <FaInstagram />
+          </a>
+          <a
+            href="https://twitter.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-sky-500"
+            aria-label="Twitter"
+          >
+            <FaTwitter />
+          </a>
+          <a
+            href="https://youtube.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-red-500"
+            aria-label="YouTube"
+          >
+            <FaYoutube />
+          </a>
+        </div>
+
+        <hr className="my-6 border-gray-700" />
+
+        {/* Copyright */}
+        <p className="text-xs text-gray-500">
+          © 2022 Room. All rights reserved.
+        </p>
       </div>
     </footer>
   );

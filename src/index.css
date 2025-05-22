@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@import 'slick-carousel/slick/slick.css';
+@import 'slick-carousel/slick/slick-theme.css';
+
+
+.bg-overlay {
+    background-color: rgba(0, 0, 0, 0.6); /* black with 40% opacity */
+   /* make sure it sits above the background image but below the content */
+  }
+  

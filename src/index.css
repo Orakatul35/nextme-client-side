@@ -5,7 +5,6 @@
 
 
 .bg-overlay {
-    background-color: rgba(0, 0, 0, 0.6); /* black with 40% opacity */
-   /* make sure it sits above the background image but below the content */
+    background-color: rgba(0, 0, 0, 0.6); 
   }
   

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaSearch, FaMapMarkerAlt } from 'react-icons/fa';
 import slide1 from '../assets/slide1.jpg';
 import slide2 from '../assets/slide2.jpg';
@@ -11,60 +11,83 @@ const banners = [
 ];
 
 const Banner = () => {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrent(prev => (prev + 1) % banners.length);
+    }, 5000); // change every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const prevSlide = () => {
+    setCurrent((current - 1 + banners.length) % banners.length);
+  };
+
+  const nextSlide = () => {
+    setCurrent((current + 1) % banners.length);
+  };
+
   return (
-    <div className="carousel w-full h-[80vh] relative">
+    <div className="relative w-full h-[80vh] overflow-hidden mt-12">
       {banners.map((banner, idx) => (
-        <div key={idx} id={`slide${idx + 1}`} className="carousel-item relative w-full">
-          <div className="relative w-full h-[80vh]">
-            <img
-              src={banner.image}
-              alt={banner.headline}
-              className="w-full h-full object-cover"
-            />
-            {/* Overlay */}
-            <div className="absolute top-0 left-0 w-full h-full bg-overlay"></div>
+        <div
+          key={idx}
+          className={`
+            absolute top-0 left-0 w-full h-full transition-opacity duration-1000 ease-in-out
+            ${current === idx ? 'opacity-100 z-10' : 'opacity-0 z-0'}
+          `}
+        >
+          <img
+            src={banner.image}
+            alt={banner.headline}
+            className="object-cover w-full h-full"
+          />
 
-            {/* Centered Content */}
-            <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-white px-4 z-10">
-              <h1 className="text-4xl md:text-6xl font-bold mb-4 text-center">
-                {banner.headline}
-              </h1>
-              <p className="mb-8 text-sm md:text-base text-center max-w-xl">
-                Save Time, Energy And Money – Find And Book Your New Home 100% Online.
-              </p>
+          {/* Overlay */}
+          <div className="absolute top-0 left-0 w-full h-full bg-black/40"></div>
 
-              <div className="flex flex-col md:flex-row bg-white rounded-full p-2 w-full max-w-2xl mx-auto shadow-md">
-                <input
-                  type="text"
-                  placeholder="Search for area, city name"
-                  className="flex-1 px-4 py-2 rounded-full outline-none text-gray-700"
-                />
-                <button className="flex items-center gap-2 px-4 py-2 text-gray-600">
-                  <FaMapMarkerAlt />
-                  Locate me
-                </button>
-                <button className="bg-orange-500 text-white px-6 py-2 rounded-full flex items-center gap-2 hover:bg-orange-600">
-                  <FaSearch />
-                  Search
-                </button>
-              </div>
+          {/* Centered Content */}
+          <div className="absolute top-0 left-0 z-20 flex flex-col items-center justify-center w-full h-full px-4 text-white">
+            <h1 className="mb-4 text-3xl font-bold text-center md:text-6xl">
+              {banner.headline}
+            </h1>
+            <p className="max-w-xl mb-8 text-sm text-center md:text-base">
+              Save Time, Energy And Money – Find And Book Your New Home 100% Online.
+            </p>
+
+            <div className="flex flex-col w-full max-w-2xl p-2 mx-auto bg-white rounded-full shadow-md md:flex-row">
+              <input
+                type="text"
+                placeholder="Search for area, city name"
+                className="flex-1 px-4 py-2 text-gray-700 rounded-full outline-none"
+              />
+              <button className="flex items-center gap-2 px-4 py-2 text-gray-600">
+                <FaMapMarkerAlt />
+                Locate me
+              </button>
+              <button className="flex items-center gap-2 px-6 py-2 text-white bg-orange-500 rounded-full hover:bg-orange-600">
+                <FaSearch />
+                Search
+              </button>
             </div>
           </div>
 
-          {/* Carousel Navigation */}
-          <div className="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2 z-20">
-            <a
-              href={`#slide${idx === 0 ? banners.length : idx}`}
-              className="btn btn-circle bg-white bg-opacity-30 hover:bg-opacity-60 border-none text-black"
+          {/* Navigation Buttons */}
+          <div className="absolute z-30 flex items-center justify-between w-full px-6 transform -translate-y-1/2 top-1/2">
+            <button
+              onClick={prevSlide}
+              className="text-black bg-white border-none btn btn-circle bg-opacity-30 hover:bg-opacity-60"
             >
               ❮
-            </a>
-            <a
-              href={`#slide${idx === banners.length - 1 ? 1 : idx + 2}`}
-              className="btn btn-circle bg-white bg-opacity-30 hover:bg-opacity-60 border-none text-black"
+            </button>
+            <button
+              onClick={nextSlide}
+              className="text-black bg-white border-none btn btn-circle bg-opacity-30 hover:bg-opacity-60"
             >
               ❯
-            </a>
+            </button>
           </div>
         </div>
       ))}

@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="max-w-6xl px-4 mx-auto text-center">
 
         {/* Nav Links */}
-        <div className="flex flex-wrap justify-center gap-10 mb-6 text-sm font-medium">
+        <div className="flex flex-wrap justify-center mb-6 text-sm font-medium gap-x-6 gap-y-3">
           <a href="#" className="hover:text-white">Home</a>
           <a href="#" className="hover:text-white">About Us</a>
           <a href="#" className="hover:text-white">Contact Us</a>
@@ -22,10 +22,10 @@ const Footer = () => {
         </div>
 
         {/* Tagline */}
-        <p className="mb-4 text-sm text-gray-400">Find You Best Mate</p>
+        <p className="mb-4 text-sm text-gray-400">Find Your Best Mate</p>
 
-        {/* Social Icons with Links */}
-        <div className="flex justify-center gap-6 mb-6 text-xl">
+        {/* Social Icons */}
+        <div className="flex flex-wrap justify-center gap-4 mb-6 text-xl">
           <a
             href="https://facebook.com"
             target="_blank"

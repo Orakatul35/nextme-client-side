@@ -53,7 +53,8 @@ const Banner = () => {
               Save Time, Energy And Money – Find And Book Your New Home 100% Online.
             </p>
 
-            <div className="flex flex-col w-full max-w-2xl p-2 mx-auto space-y-2 bg-white rounded-full shadow-md sm:space-y-0 sm:flex-row">
+            {/* Search Bar: Hidden on small screens */}
+            <div className="flex-col hidden w-full max-w-2xl p-2 mx-auto space-y-2 bg-white rounded-full shadow-md sm:flex sm:space-y-0 sm:flex-row">
               <input
                 type="text"
                 placeholder="Search for area, city name"
@@ -70,6 +71,7 @@ const Banner = () => {
             </div>
           </div>
 
+          {/* Slide Navigation Buttons */}
           <div className="absolute z-30 flex items-center justify-between w-full px-4 transform -translate-y-1/2 sm:px-6 top-1/2">
             <button
               onClick={prevSlide}

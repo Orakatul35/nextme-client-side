@@ -1,11 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import { Menu, X, Moon, Sun } from 'lucide-react';
 import logo from '../assets/logo.png';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../Provider/Provider';
+import { auth } from '../Firebase/Firebase.config';
+import { signOut } from 'firebase/auth';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
+  const { user, setUser } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -19,8 +24,38 @@ const Navbar = () => {
   const navLinkClass = ({ isActive }) =>
     `cursor-pointer hover:text-green-600 ${isActive ? 'text-green-600 font-semibold' : ''}`;
 
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      setUser(null);
+      navigate('/home');
+      setMenuOpen(false);
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
+  const renderUserAvatar = () => {
+    if (user?.photoURL) {
+      return (
+        <img
+          src={user.photoURL}
+          alt="User profile"
+          className="object-cover w-8 h-8 border rounded-full"
+        />
+      );
+    } else {
+      const fallback = user?.displayName?.[0] || user?.email?.[0] || '?';
+      return (
+        <div className="flex items-center justify-center w-8 h-8 text-sm font-bold text-white bg-gray-300 rounded-full">
+          {fallback.toUpperCase()}
+        </div>
+      );
+    }
+  };
+
   return (
-    <div className="absolute top-0 left-0 z-50 w-full">
+    <div className="absolute top-0 left-0 z-50 w-full mb-10">
       <div className="mx-auto w-[80%] max-w-7xl mt-4">
         <nav className="flex items-center justify-between px-6 py-4 text-black bg-white shadow-md rounded-xl">
           {/* Logo */}
@@ -56,9 +91,23 @@ const Navbar = () => {
               </button>
             </NavLink>
 
-            <button className="px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-full hover:bg-orange-600">
-              Log In
-            </button>
+            {user ? (
+              <div className="flex items-center gap-3">
+                {renderUserAvatar()}
+                <button
+                  onClick={handleLogout}
+                  className="px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <NavLink to="/login">
+                <button className="px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-full hover:bg-orange-600">
+                  Log In
+                </button>
+              </NavLink>
+            )}
           </div>
 
           {/* Hamburger Menu */}
@@ -95,9 +144,26 @@ const Navbar = () => {
                 </button>
               </NavLink>
 
-              <button className="px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-full hover:bg-orange-600">
-                Log In
-              </button>
+              {user ? (
+                <div className="flex items-center gap-3">
+                  {renderUserAvatar()}
+                  <button
+                    onClick={() => {
+                      handleLogout();
+                      setMenuOpen(false);
+                    }}
+                    className="w-full px-4 py-2 text-sm font-medium text-left text-white bg-orange-500 rounded-full hover:bg-orange-600"
+                  >
+                    Logout
+                  </button>
+                </div>
+              ) : (
+                <NavLink to="/login" onClick={() => setMenuOpen(false)}>
+                  <button className="w-full px-4 py-2 text-sm font-medium text-left text-white bg-orange-500 rounded-full hover:bg-orange-600">
+                    Log In
+                  </button>
+                </NavLink>
+              )}
             </div>
           </div>
         )}

@@ -4,7 +4,7 @@ import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "../Firebase/Firebase.config"; // Update path based on your setup
+import { auth } from "../Firebase/Firebase.config";
 
 const Add = () => {
   const [user, loading] = useAuthState(auth);
@@ -24,21 +24,20 @@ const Add = () => {
 
   useEffect(() => {
     if (!loading && !user) {
-      navigate("/login"); 
+      navigate("/login");
     }
   }, [user, loading, navigate]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-
     if (type === "checkbox") {
-      let currentPrefs = form.lifestyle ? form.lifestyle.split(",") : [];
+      let prefs = form.lifestyle ? form.lifestyle.split(",") : [];
       if (checked) {
-        currentPrefs.push(value);
+        prefs.push(value);
       } else {
-        currentPrefs = currentPrefs.filter((pref) => pref !== value);
+        prefs = prefs.filter((pref) => pref !== value);
       }
-      setForm({ ...form, lifestyle: currentPrefs.join(",") });
+      setForm({ ...form, lifestyle: prefs.join(",") });
     } else {
       setForm({ ...form, [name]: value });
     }
@@ -48,15 +47,20 @@ const Add = () => {
     e.preventDefault();
 
     const requiredFields = ["title", "location", "rent", "contactInfo"];
-    const hasEmptyRequired = requiredFields.some((field) => !form[field]);
+    const missing = requiredFields.some((field) => !form[field]);
 
-    if (hasEmptyRequired) {
+    if (missing) {
       toast.error("Please fill all required fields.");
       return;
     }
 
     try {
-      const res = await axios.post("http://localhost:5000/listings", form);
+      const res = await axios.post("http://localhost:3000/listings", {
+        ...form,
+        rent: Number(form.rent), // Convert rent to number here
+        username: user?.displayName || user?.email || "Anonymous",
+      });
+
       if (res.data.success) {
         toast.success("Listing added successfully!");
         setForm({
@@ -71,11 +75,11 @@ const Add = () => {
           photoUrl: "",
         });
       } else {
-        toast.error("Failed to add listing. Try again.");
+        toast.error(res.data.message || "Failed to add listing.");
       }
     } catch (error) {
-      console.error(error);
-      toast.error("Server error.");
+      console.error("❌ Error:", error.response?.data || error.message);
+      toast.error(error.response?.data?.message || "Server error.");
     }
   };
 
@@ -96,9 +100,8 @@ const Add = () => {
             name="title"
             value={form.title}
             onChange={handleChange}
-            placeholder="Looking for a roommate in NYC"
-            className="w-full px-3 py-2 border border-gray-300 rounded"
             required
+            className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
 
@@ -109,22 +112,20 @@ const Add = () => {
             name="location"
             value={form.location}
             onChange={handleChange}
-            placeholder="City or area"
-            className="w-full px-3 py-2 border border-gray-300 rounded"
             required
+            className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
 
         <div>
-          <label className="block mb-1 font-semibold">Rent Amount*</label>
+          <label className="block mb-1 font-semibold">Rent*</label>
           <input
             type="number"
             name="rent"
             value={form.rent}
             onChange={handleChange}
-            placeholder="Monthly rent amount"
-            className="w-full px-3 py-2 border border-gray-300 rounded"
             required
+            className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
 
@@ -135,7 +136,6 @@ const Add = () => {
             name="photoUrl"
             value={form.photoUrl}
             onChange={handleChange}
-            placeholder="Paste an image URL"
             className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
@@ -163,9 +163,8 @@ const Add = () => {
             name="description"
             value={form.description}
             onChange={handleChange}
-            placeholder="More details about yourself or what you're looking for"
-            className="w-full px-3 py-2 border border-gray-300 rounded"
             rows={4}
+            className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
 
@@ -176,9 +175,8 @@ const Add = () => {
             name="contactInfo"
             value={form.contactInfo}
             onChange={handleChange}
-            placeholder="Email, phone, or other contact"
-            className="w-full px-3 py-2 border border-gray-300 rounded"
             required
+            className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
 
@@ -197,7 +195,7 @@ const Add = () => {
 
         <button
           type="submit"
-          className="w-full py-3 text-white transition bg-orange-500 rounded hover:bg-orange-600"
+          className="w-full py-3 text-white bg-orange-500 rounded hover:bg-orange-600"
         >
           Add Listing
         </button>

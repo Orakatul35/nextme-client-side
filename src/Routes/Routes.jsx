@@ -3,7 +3,7 @@ import Layout from "../Layout/MainLayout";
 import Home from "../Pages/Home";
 import AddPage from "../Pages/AddPage";
 import LoginPage from "../Pages/LoginPage";
-import DetailsCardPage from "../Pages/DetailsCardPage";
+import ListingDetailsPage from "../Pages/ListingDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -23,9 +23,9 @@ const router = createBrowserRouter([
         element: <LoginPage></LoginPage>
       },
       {
-        path: "/detailsCard",
-        element: <DetailsCardPage></DetailsCardPage>
-      },
+        path: "/details",
+        element:<ListingDetailsPage></ListingDetailsPage>
+      }
      
     ],
   },

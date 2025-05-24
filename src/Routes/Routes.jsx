@@ -3,6 +3,7 @@ import Layout from "../Layout/MainLayout";
 import Home from "../Pages/Home";
 import AddPage from "../Pages/AddPage";
 import LoginPage from "../Pages/LoginPage";
+import DetailsCardPage from "../Pages/DetailsCardPage";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
       {
         path: "/login",
         element: <LoginPage></LoginPage>
+      },
+      {
+        path: "/detailsCard",
+        element: <DetailsCardPage></DetailsCardPage>
       },
      
     ],

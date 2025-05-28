@@ -29,7 +29,7 @@ const Banner = () => {
   };
 
   return (
-    <div className="relative w-full mt-12 min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] overflow-hidden">
+    <div className="relative w-full mx-auto  min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] overflow-hidden">
       {banners.map((banner, idx) => (
         <div
           key={idx}

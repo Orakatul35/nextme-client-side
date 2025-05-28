@@ -1,9 +1,24 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const ListingDetails = () => {
-  const { state: listing } = useLocation();
+  const location = useLocation();
   const navigate = useNavigate();
+  const [listing, setListing] = useState(null);
+
+  // Try to load from location.state or localStorage
+  useEffect(() => {
+    const stateListing = location.state;
+    if (stateListing) {
+      setListing(stateListing);
+      localStorage.setItem("selectedListing", JSON.stringify(stateListing));
+    } else {
+      const savedListing = localStorage.getItem("selectedListing");
+      if (savedListing) {
+        setListing(JSON.parse(savedListing));
+      }
+    }
+  }, [location.state]);
 
   if (!listing) {
     return (
@@ -23,7 +38,7 @@ const ListingDetails = () => {
     <div className="max-w-3xl p-6 mx-auto mt-10 bg-white shadow-md rounded-xl">
       {/* Full Image Display */}
       {listing.photoUrl ? (
-        <div className="mb-6 overflow-hidden rounded-lg shadow">
+        <div className="mb-6 overflow-hidden border-2 border-blue-500 rounded-full h-50 w-50 items-center">
           <img
             src={listing.photoUrl}
             alt={listing.title}
@@ -41,7 +56,9 @@ const ListingDetails = () => {
       )}
 
       {/* Details Content */}
-      <h1 className="mb-4 text-2xl font-bold text-gray-800">{listing.title}</h1>
+      <h1 className="mb-1 text-2xl font-bold text-gray-800">{listing.title}</h1>
+      <p className="mb-2 text-sm font-medium text-blue-500">👤 Posted by: {listing.username || "Anonymous"}</p>
+
       <p className="mb-2 text-gray-600">
         <strong>📍 Location:</strong> {listing.location}
       </p>

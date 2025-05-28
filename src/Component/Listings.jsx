@@ -44,25 +44,49 @@ const Listings = () => {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {listings.map((listing, idx) => (
           <div
-            key={listing.id || idx}
+            key={listing._id || idx}
             className="p-5 transition-shadow duration-300 bg-white border border-gray-100 shadow-md rounded-2xl hover:shadow-lg"
           >
-            {listing.photoUrl && (
+            {listing.photoUrl ? (
               <img
                 src={listing.photoUrl}
-                alt={listing.title}
+                alt={listing.title || "Listing Image"}
                 className="object-cover w-full h-48 mb-4 rounded-lg"
+                onError={(e) => {
+                  e.target.src = '/placeholder.jpg';
+                  e.target.onerror = null;
+                }}
               />
+            ) : (
+              <div className="flex items-center justify-center w-full h-48 mb-4 text-gray-400 bg-gray-100 rounded-lg">
+                No Image Available
+              </div>
             )}
-            <h2 className="mb-2 text-xl font-semibold text-gray-800">{listing.title}</h2>
-            <p className="mb-1 text-sm text-gray-500"><strong>📍 Location:</strong> {listing.location}</p>
-            <p className="mb-1 text-sm text-gray-500"><strong>💰 Rent:</strong> ${listing.rent}</p>
-            <p className="mb-2 text-sm text-gray-500"><strong>📞 Contact:</strong> {listing.contactInfo}</p>
-            <p className="mb-4 text-sm text-gray-600">{listing.description}</p>
+
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-lg font-bold text-gray-800">{listing.username || "Anonymous"}</h2>
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 text-xs font-semibold text-white bg-red-500 rounded-full">New</span>
+                <span className="px-2 py-0.5 text-xs font-semibold text-white bg-red-500 rounded-full">
+                  ${listing.rent ?? "N/A"}
+                </span>
+              </div>
+            </div>
+
+            <h3 className="mb-1 text-sm font-semibold text-gray-700">{listing.title || "Untitled Listing"}</h3>
+
+            <p className="mb-2 text-sm text-gray-600 line-clamp-2">
+              {listing.description || "No description available."}
+            </p>
+
+            <p className="mb-3 text-xs text-gray-500">
+              Roommate looking in:{' '}
+              <span className="font-medium text-blue-600">{listing.location || "N/A"}</span>
+            </p>
 
             <button
               onClick={() => handleViewDetails(listing)}
-              className="px-4 py-2 text-sm font-medium text-white transition-colors bg-blue-600 rounded hover:bg-blue-700"
+              className="w-full px-4 py-2 text-sm font-medium text-white transition-colors bg-blue-600 rounded hover:bg-blue-700"
             >
               View Details
             </button>

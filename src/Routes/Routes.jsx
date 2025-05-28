@@ -4,6 +4,9 @@ import Home from "../Pages/Home";
 import AddPage from "../Pages/AddPage";
 import LoginPage from "../Pages/LoginPage";
 import ListingDetailsPage from "../Pages/ListingDetailsPage";
+import RoommateList from "../Component/RoommateList";
+import RoommateEditForm from "../Component/RoommateEditForm";
+import RoomMateEditPage from "../Pages/RoomMateEditPage";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +28,14 @@ const router = createBrowserRouter([
       {
         path: "/details",
         element:<ListingDetailsPage></ListingDetailsPage>
+      },
+      {
+        path: "/roommate-list",
+        element : <RoommateList></RoommateList>
+      },
+      {
+        path : "/edit-roommate/:id",
+        element : <RoomMateEditPage></RoomMateEditPage>
       }
      
     ],

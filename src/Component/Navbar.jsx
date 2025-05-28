@@ -28,7 +28,7 @@ const Navbar = () => {
     try {
       await signOut(auth);
       setUser(null);
-      navigate('/home');
+      navigate('/');
       setMenuOpen(false);
     } catch (error) {
       console.error('Logout error:', error);
@@ -55,7 +55,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="absolute top-0 left-0 z-50 w-full mb-10">
+    <div className="sticky top-0 left-0 z-50 w-full ">
       <div className="mx-auto w-[80%] max-w-7xl mt-4">
         <nav className="flex items-center justify-between px-6 py-4 text-black bg-white shadow-md rounded-xl">
           {/* Logo */}
@@ -71,7 +71,7 @@ const Navbar = () => {
             <li><NavLink to="/" className={navLinkClass}>Home</NavLink></li>
             <li><NavLink to="/about" className={navLinkClass}>About Us</NavLink></li>
             <li><NavLink to="/contact" className={navLinkClass}>Contact Us</NavLink></li>
-            <li><NavLink to="/listening" className={navLinkClass}>My Listening</NavLink></li>
+            <li><NavLink to="/roommate-list" className={navLinkClass}>My Listening</NavLink></li>
             <li><NavLink to="/pages" className={navLinkClass}>Pages</NavLink></li>
           </ul>
 

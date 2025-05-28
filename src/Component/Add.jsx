@@ -22,13 +22,12 @@ const Add = () => {
     creatorName: "",
   });
 
-  // Auto-fill name and contact info on user load
   useEffect(() => {
     if (!loading && user) {
       setForm((prev) => ({
         ...prev,
         creatorName: user.displayName || "",
-        contactInfo:"",
+        contactInfo: "",
       }));
     }
     if (!loading && !user) {
@@ -54,7 +53,6 @@ const Add = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const requiredFields = [
       "title",
       "location",
@@ -65,7 +63,6 @@ const Add = () => {
       "creatorName",
     ];
     const missing = requiredFields.some((field) => !form[field]);
-
     if (missing) {
       toast.error("Please fill all required fields.");
       return;
@@ -76,7 +73,7 @@ const Add = () => {
         ...form,
         rent: Number(form.rent),
         username: user?.displayName || user?.email || "Anonymous",
-        email: user?.email || "", // ✅ send email
+        email: user?.email || "",
       });
 
       if (res.data.success) {
@@ -88,7 +85,7 @@ const Add = () => {
           roomType: "Single",
           lifestyle: "",
           description: "",
-          contactInfo:"",
+          contactInfo: "",
           availability: "available",
           photoUrl: "",
           creatorName: user?.displayName || "",
@@ -102,17 +99,30 @@ const Add = () => {
     }
   };
 
-  if (loading) return <div className="mt-20 text-center">Checking authentication...</div>;
+  if (loading)
+    return <div className="mt-20 text-center">Checking authentication...</div>;
 
   return (
-    <div className="max-w-xl p-6 mx-auto bg-white rounded shadow-md mt-28">
-      <h1 className="mb-2 text-3xl font-bold text-center">Create a New Roommate Listing</h1>
-      <p className="mb-6 text-center text-gray-600">
-        Share details about your room or search for a roommate. Fill in the form below to post your listing.
-      </p>
+    <div className="max-w-3xl px-6 py-10 mx-auto mt-24 border border-gray-300 shadow-lg bg-gray-50 rounded-xl">
+      <h2 className="mb-2 text-3xl font-semibold text-center text-gray-800">
+        Add Roommate Listing
+      </h2>
+      <div className="p-5 mb-10 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg">
+        <h3 className="mb-2 text-lg font-semibold text-orange-600">
+          Why Post Your Listing?
+        </h3>
+        <p className="mb-2">
+          By adding your roommate listing, you're increasing your chances to find
+          the perfect roommate faster. Please provide honest and detailed
+          information to help others make the best decision.
+        </p>
+        <p>
+          All listings are reviewed regularly to maintain quality and safety on
+          the platform.
+        </p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Title */}
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label className="block mb-1 font-semibold">Title*</label>
           <input
@@ -125,7 +135,6 @@ const Add = () => {
           />
         </div>
 
-        {/* Location */}
         <div>
           <label className="block mb-1 font-semibold">Location*</label>
           <input
@@ -138,7 +147,6 @@ const Add = () => {
           />
         </div>
 
-        {/* Rent */}
         <div>
           <label className="block mb-1 font-semibold">Rent*</label>
           <input
@@ -151,7 +159,6 @@ const Add = () => {
           />
         </div>
 
-        {/* Photo */}
         <div>
           <label className="block mb-1 font-semibold">Photo URL*</label>
           <input
@@ -164,7 +171,6 @@ const Add = () => {
           />
         </div>
 
-        {/* Lifestyle */}
         <fieldset className="mb-4">
           <legend className="mb-2 font-semibold">Lifestyle Preferences</legend>
           {["Pets", "Smoking", "Night Owl", "Early Bird"].map((pref) => (
@@ -182,7 +188,6 @@ const Add = () => {
           ))}
         </fieldset>
 
-        {/* Description */}
         <div>
           <label className="block mb-1 font-semibold">Description*</label>
           <textarea
@@ -195,20 +200,20 @@ const Add = () => {
           />
         </div>
 
-        {/* Contact Info */}
         <div>
           <label className="block mb-1 font-semibold">Contact Info*</label>
           <input
-            type="text"
+            type="tel"
             name="contactInfo"
             value={form.contactInfo}
             onChange={handleChange}
             required
+            placeholder="Enter your Phone number"
+            pattern="[0-9]+"
             className="w-full px-3 py-2 border border-gray-300 rounded"
           />
         </div>
 
-        {/* Availability */}
         <div>
           <label className="block mb-1 font-semibold">Availability*</label>
           <select
@@ -223,7 +228,6 @@ const Add = () => {
           </select>
         </div>
 
-        {/* Creator Name */}
         <div>
           <label className="block mb-1 font-semibold">Name*</label>
           <input
@@ -236,23 +240,21 @@ const Add = () => {
           />
         </div>
 
-        {/* Email (read-only) */}
         <div>
           <label className="block mb-1 font-semibold">Email</label>
           <input
             type="email"
             value={user?.email || ""}
             readOnly
-            className="w-full px-3 py-2 bg-gray-100 border border-gray-200 rounded cursor-not-allowed"
+            className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded cursor-not-allowed"
           />
         </div>
 
-        {/* Submit */}
         <button
           type="submit"
-          className="w-full py-3 text-white bg-orange-500 rounded hover:bg-orange-600"
+          className="w-full py-3 text-lg font-semibold text-white transition-colors bg-orange-500 rounded-md hover:bg-orange-600"
         >
-          Add Listing
+          ➕ Add Listing
         </button>
       </form>
 

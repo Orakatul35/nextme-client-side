@@ -46,9 +46,22 @@ const LoginSignup = () => {
           );
           return;
         }
+
         const result = await createUserWithEmailAndPassword(auth, email, password);
         await updateProfile(result.user, { displayName: name, photoURL });
-        setUser(result.user);
+
+        // Save user to your backend
+        await fetch("http://localhost:3000/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            photoURL,
+          }),
+        });
+
+        setUser({ ...result.user, displayName: name, photoURL });
         toast.success("Sign up successful!");
         clearForm();
         navigate("/");
@@ -68,12 +81,23 @@ const LoginSignup = () => {
     try {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
+
+      // Save Google user to backend
+      await fetch("http://localhost:3000/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: result.user.displayName,
+          email: result.user.email,
+          photoURL: result.user.photoURL,
+        }),
+      });
+
       setUser(result.user);
       toast.success("Logged in with Google!");
       navigate("/");
     } catch (err) {
       toast.error("Google login failed");
-   
     }
   };
 
@@ -139,22 +163,13 @@ const LoginSignup = () => {
               <button
                 onClick={handleGoogleLogin}
                 className="text-xl text-green-600"
-                aria-label="Sign in with Google"
               >
                 <FaGoogle />
               </button>
-              <button
-                className="text-xl text-gray-400 cursor-not-allowed"
-                disabled
-                aria-label="Facebook login disabled"
-              >
+              <button className="text-xl text-gray-400 cursor-not-allowed" disabled>
                 <FaFacebook />
               </button>
-              <button
-                className="text-xl text-gray-400 cursor-not-allowed"
-                disabled
-                aria-label="GitHub login disabled"
-              >
+              <button className="text-xl text-gray-400 cursor-not-allowed" disabled>
                 <FaGithub />
               </button>
             </div>
@@ -207,22 +222,13 @@ const LoginSignup = () => {
               <button
                 onClick={handleGoogleLogin}
                 className="text-xl text-green-600"
-                aria-label="Sign up with Google"
               >
                 <FaGoogle />
               </button>
-              <button
-                className="text-xl text-gray-400 cursor-not-allowed"
-                disabled
-                aria-label="Facebook login disabled"
-              >
+              <button className="text-xl text-gray-400 cursor-not-allowed" disabled>
                 <FaFacebook />
               </button>
-              <button
-                className="text-xl text-gray-400 cursor-not-allowed"
-                disabled
-                aria-label="GitHub login disabled"
-              >
+              <button className="text-xl text-gray-400 cursor-not-allowed" disabled>
                 <FaGithub />
               </button>
             </div>

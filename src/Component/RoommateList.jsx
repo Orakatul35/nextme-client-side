@@ -4,6 +4,13 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import Swal from "sweetalert2";
+import {
+  Home,
+  User,
+  Plus,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 
 const RoommateList = () => {
   const [roommates, setRoommates] = useState([]);
@@ -13,7 +20,6 @@ const RoommateList = () => {
 
   const auth = getAuth();
 
-  // Listen to auth state changes
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -21,48 +27,39 @@ const RoommateList = () => {
     return () => unsubscribe();
   }, []);
 
-  // Fetch listings using user's email
-  const fetchData = async () => {
-    if (!user?.email) {
-      console.warn("⛔ No email found on user");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      console.log("📤 Fetching listings for:", user.email);
-
-      const res = await axios.get("http://localhost:3000/listings-by-email", {
-        params: { email: user.email },
-      });
-
-      if (res.data.success && Array.isArray(res.data.data)) {
-        setRoommates(res.data.data);
-      } else {
-        toast.error("❌ Invalid response format from server");
-        console.log("❌ Response:", res.data);
-      }
-    } catch (error) {
-      toast.error("❌ Fetch error: " + error.message);
-      console.error("❌ Axios error:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    if (user) fetchData();
+    const fetchRoommates = async () => {
+      try {
+        setLoading(true);
+        const res = user?.email
+          ? await axios.get("http://localhost:3000/listings-by-email", {
+              params: { email: user.email },
+            })
+          : await axios.get("http://localhost:3000/listings-public");
+
+        if (res.data.success && Array.isArray(res.data.data)) {
+          setRoommates(res.data.data);
+        } else {
+          toast.error("❌ Unexpected response from server.");
+        }
+      } catch (error) {
+        toast.error("❌ Failed to load listings: " + error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchRoommates();
   }, [user]);
 
-  // Handle delete
   const handleDelete = async (id) => {
     const result = await Swal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to undo this!",
+      title: "Delete listing?",
+      text: "This action cannot be undone.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
+      confirmButtonColor: "#ef4444",
+      cancelButtonColor: "#9ca3af",
       confirmButtonText: "Yes, delete it!",
     });
 
@@ -73,90 +70,108 @@ const RoommateList = () => {
       const res = await axios.delete(`http://localhost:3000/listings/${id}`);
       if (res.data.success) {
         setRoommates((prev) => prev.filter((item) => item._id !== id));
-
-        await Swal.fire({
-          title: "Deleted!",
-          text: "Your listing has been deleted.",
-          icon: "success",
-        });
+        await Swal.fire("Deleted!", "Listing removed.", "success");
       } else {
-        toast.error("❌ Delete failed");
+        toast.error("❌ Delete failed.");
       }
     } catch (error) {
-      toast.error("❌ Delete error: " + error.message);
+      toast.error("❌ Error: " + error.message);
     } finally {
       setDeletingId(null);
     }
   };
 
   return (
-    <div className="max-w-6xl p-6 mx-auto">
-      <h2 className="mb-8 text-3xl font-semibold text-slate-800">
-        🧑‍🤝‍🧑 Your Roommate Listings
-      </h2>
+    <div className="flex flex-col min-h-screen bg-white md:flex-row">
+      {/* Sidebar */}
+      <aside className="w-full p-4 bg-gray-200 shadow-md md:w-64">
+        <nav className="flex flex-col items-center space-y-4 md:items-start">
+          <Link
+            to="/"
+            className="flex items-center space-x-2 text-xl font-semibold text-green-600 hover:text-green-800"
+          >
+            <Home className="w-6 h-6" /> <span>Home</span>
+          </Link>
+          <Link
+            to="/addPage"
+            className="flex items-center space-x-2 text-lg font-bold text-gray-700 hover:text-green-600"
+          >
+            <Plus className="w-6 h-6" /> <span>Add Listing</span>
+          </Link>
+          <Link
+            to="/profile"
+            className="flex items-center space-x-2 text-lg font-bold text-gray-700 hover:text-green-600"
+          >
+            <User className="w-6 h-6" /> <span>Profile</span>
+          </Link>
+        </nav>
+      </aside>
 
-      {loading ? (
-        <p className="text-center text-slate-500">Loading...</p>
-      ) : !user ? (
-        <div className="p-6 mt-6 text-center border border-blue-200 bg-blue-50 rounded-xl">
-          <h3 className="mb-2 text-xl font-semibold text-blue-700">No Listings Available</h3>
-          <p className="text-blue-600">
-            Please{" "}
-            <Link to="/login" className="font-medium text-blue-700 underline">
-              login
-            </Link>{" "}
-            or{" "}
-            <Link to="/signup" className="font-medium text-blue-700 underline">
-              register
-            </Link>{" "}
-            to view roommate listings.
-          </p>
-        </div>
-      ) : roommates.length === 0 ? (
-        <p className="text-center text-slate-500">No listings found.</p>
-      ) : (
-        <div className="overflow-x-auto bg-white shadow-md rounded-xl">
-          <table className="min-w-full text-sm text-left text-slate-700">
-            <thead className="text-xs tracking-wider uppercase bg-slate-100 text-slate-600">
-              <tr>
-                <th className="px-6 py-4">Title</th>
-                <th className="px-6 py-4">Location</th>
-                <th className="px-6 py-4">Rent</th>
-                <th className="px-6 py-4">Availability</th>
-                <th className="px-6 py-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {roommates.map((item) => (
-                <tr key={item._id} className="transition duration-200 border-t border-gray-300 hover:bg-slate-50">
-                  <td className="px-6 py-4 font-medium">{item.title}</td>
-                  <td className="px-6 py-4">{item.location}</td>
-                  <td className="px-6 py-4">${item.rent}</td>
-                  <td className="px-6 py-4">{item.availability}</td>
-                  <td className="px-6 py-4 space-x-2">
-                    <Link to={`/edit-roommate/${item._id}`}>
-                      <button className="px-4 py-1.5 rounded-md text-sm font-medium text-white bg-yellow-400 hover:bg-yellow-500 transition">
-                        Edit
-                      </button>
-                    </Link>
-                    <button
-                      onClick={() => handleDelete(item._id)}
-                      disabled={deletingId === item._id}
-                      className={`px-4 py-1.5 rounded-md text-sm font-medium text-white transition ${
-                        deletingId === item._id
-                          ? "bg-red-300 cursor-not-allowed"
-                          : "bg-red-500 hover:bg-red-600"
-                      }`}
-                    >
-                      {deletingId === item._id ? "Deleting..." : "Delete"}
-                    </button>
-                  </td>
+      {/* Main Content */}
+      <main className="flex-1 p-4 md:p-6">
+        <h1 className="mb-4 text-2xl font-bold text-green-700 md:text-3xl">
+          Overview
+        </h1>
+
+        <h2 className="mb-4 text-xl font-semibold text-gray-800 md:text-2xl">
+          Recent Declarations
+        </h2>
+
+        {loading ? (
+          <p className="text-lg">Loading...</p>
+        ) : roommates.length === 0 ? (
+          <p className="text-lg">No listings found.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full overflow-hidden text-sm bg-white shadow-md md:text-base rounded-xl">
+              <thead className="text-white bg-green-600">
+                <tr>
+                  <th className="px-4 py-3 text-left">Title</th>
+                  <th className="px-4 py-3 text-left">Name</th>
+                  <th className="px-4 py-3 text-left">Location</th>
+                  <th className="px-4 py-3 text-left">Rent</th>
+                  <th className="px-4 py-3 text-left">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody className="text-gray-800 bg-green-50">
+                {roommates.map((item) => (
+                  <tr
+                    key={item._id}
+                    className="transition-colors duration-200 border-b border-gray-300 hover:bg-green-100"
+                  >
+                    <td className="px-4 py-3 font-medium">{item.title}</td>
+                    <td className="px-4 py-3">
+                      {item.name || item.username || "N/A"}
+                    </td>
+                    <td className="px-4 py-3">{item.location}</td>
+                    <td className="px-4 py-3">{item.rent} TK</td>
+                    <td className="px-4 py-3">
+                      <div className="flex space-x-3">
+                        <Link to={`/edit-roommate/${item._id}`}>
+                          <span className="text-blue-600 hover:text-blue-800">
+                            <Pencil className="w-5 h-5" />
+                          </span>
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(item._id)}
+                          disabled={deletingId === item._id}
+                          className={
+                            deletingId === item._id
+                              ? "text-gray-400 cursor-not-allowed"
+                              : "text-red-600 hover:text-red-800"
+                          }
+                        >
+                          <Trash2 className="w-5 h-5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </main>
     </div>
   );
 };

@@ -3,7 +3,7 @@ import logo from '../assets/logo.png';
 
 const Footer = () => {
   return (
-    <footer className="pt-10 pb-6 mt-10 text-gray-300 bg-gray-900">
+    <footer className="pt-10 pb-6 text-gray-300 bg-gray-900">
       <div className="max-w-6xl px-4 mx-auto text-center">
 
         {/* Nav Links */}

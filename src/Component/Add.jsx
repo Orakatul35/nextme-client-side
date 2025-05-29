@@ -103,7 +103,7 @@ const Add = () => {
     return <div className="mt-20 text-center">Checking authentication...</div>;
 
   return (
-    <div className="max-w-3xl px-6 py-10 mx-auto mt-24 border border-gray-300 shadow-lg bg-gray-50 rounded-xl">
+    <div className="max-w-3xl px-6 py-10 mx-auto border border-gray-300 shadow-lg mt-22 bg-gray-50 rounded-xl">
       <h2 className="mb-2 text-3xl font-semibold text-center text-gray-800">
         Add Roommate Listing
       </h2>

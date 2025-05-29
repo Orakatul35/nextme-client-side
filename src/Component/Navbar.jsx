@@ -22,7 +22,9 @@ const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `cursor-pointer hover:text-green-600 ${isActive ? 'text-green-600 font-semibold' : ''}`;
+    `cursor-pointer hover:text-green-600 ${
+      isActive ? 'text-green-600 font-semibold' : ''
+    }`;
 
   const handleLogout = async () => {
     try {
@@ -55,10 +57,12 @@ const Navbar = () => {
   };
 
   return (
-    <div className="sticky top-0 left-0 z-50 w-full ">
+    <div className="sticky top-0 left-0 z-50 w-full">
       <div className="mx-auto w-[80%] max-w-7xl mt-4">
-        <nav className="flex items-center justify-between px-6 py-4 text-black bg-white shadow-md rounded-xl">
-          {/* Logo */}
+        <nav
+          className={`flex items-center justify-between px-6 py-4 shadow-md rounded-xl
+            ${theme === 'dark' ? 'text-white bg-gray-900' : 'text-black bg-white'}`}
+        >
           <div className="flex items-center gap-10">
             <div className="flex items-center gap-2">
               <img src={logo} alt="Room Logo" className="w-6 h-6" />
@@ -66,16 +70,29 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Desktop Nav Links */}
-          <ul className="items-center hidden gap-6 text-sm font-medium md:flex">
-            <li><NavLink to="/" className={navLinkClass}>Home</NavLink></li>
-            <li><NavLink to="/about" className={navLinkClass}>About Us</NavLink></li>
-            <li><NavLink to="/contact" className={navLinkClass}>Contact Us</NavLink></li>
-            <li><NavLink to="/roommate-list" className={navLinkClass}>My Listening</NavLink></li>
-            <li><NavLink to="/pages" className={navLinkClass}>Pages</NavLink></li>
+          <ul className="items-center hidden gap-6 text-lg font-medium md:flex">
+            <li>
+              <NavLink to="/" className={navLinkClass}>
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/about" className={navLinkClass}>
+                About Us
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact" className={navLinkClass}>
+                Contact Us
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/roommate-list" className={navLinkClass}>
+                My Listening
+              </NavLink>
+            </li>
           </ul>
 
-          {/* Right Buttons */}
           <div className="items-center hidden gap-4 md:flex">
             <button
               onClick={toggleTheme}
@@ -110,23 +127,67 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Hamburger Menu */}
           <div className="md:hidden">
-            <button onClick={() => setMenuOpen(!menuOpen)} className="text-black">
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className={theme === 'dark' ? 'text-white' : 'text-black'}
+            >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="p-4 mt-2 space-y-4 text-black bg-white shadow-md rounded-xl md:hidden">
+          <div
+            className={`p-4 mt-2 space-y-4 shadow-md rounded-xl md:hidden
+              ${theme === 'dark' ? 'text-white bg-gray-900' : 'text-black bg-white'}`}
+          >
             <ul className="space-y-2 text-sm font-medium">
-              <li><NavLink to="/" className={navLinkClass} onClick={() => setMenuOpen(false)}>Home</NavLink></li>
-              <li><NavLink to="/about" className={navLinkClass} onClick={() => setMenuOpen(false)}>About Us</NavLink></li>
-              <li><NavLink to="/contact" className={navLinkClass} onClick={() => setMenuOpen(false)}>Contact Us</NavLink></li>
-              <li><NavLink to="/policy" className={navLinkClass} onClick={() => setMenuOpen(false)}>Policy</NavLink></li>
-              <li><NavLink to="/pages" className={navLinkClass} onClick={() => setMenuOpen(false)}>Pages</NavLink></li>
+              <li>
+                <NavLink
+                  to="/"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Home
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/about"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  About Us
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/contact"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Contact Us
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/policy"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Policy
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/pages"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Pages
+                </NavLink>
+              </li>
             </ul>
 
             <div className="flex flex-col gap-2 mt-4">

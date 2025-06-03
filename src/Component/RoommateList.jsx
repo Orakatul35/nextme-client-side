@@ -11,7 +11,7 @@ import {
   Pencil,
   Trash2,
   Eye,
-  X, // for modal close icon
+  X,
 } from "lucide-react";
 
 const RoommateList = () => {
@@ -20,7 +20,6 @@ const RoommateList = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [user, setUser] = useState(null);
 
-  // Modal state
   const [selectedRoommate, setSelectedRoommate] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -135,8 +134,16 @@ const RoommateList = () => {
 
         {loading ? (
           <p className="text-lg">Loading...</p>
+        ) : !user ? (
+          <div className="p-6 text-center bg-yellow-100 border border-yellow-300 rounded-lg">
+            <h2 className="mb-2 text-xl font-semibold text-yellow-800">Access Restricted</h2>
+            <p className="mb-4 text-gray-700">
+              Please <Link to="/login" className="font-semibold text-purple-700 underline">log in</Link> or{" "}
+              <Link to="/signup" className="font-semibold text-purple-700 underline">sign up</Link> to view your listings.
+            </p>
+          </div>
         ) : roommates.length === 0 ? (
-          <p className="text-lg">No listings found.</p>
+          <p className="text-lg text-gray-600">No listings found.</p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {roommates.map((item) => (
@@ -180,7 +187,6 @@ const RoommateList = () => {
                     Delete
                   </button>
 
-                  {/* Replace Link with button to open modal */}
                   <button
                     onClick={() => openModal(item)}
                     className="inline-flex items-center px-3 py-1 text-sm font-medium text-white bg-green-600 rounded hover:bg-green-700"
@@ -199,7 +205,7 @@ const RoommateList = () => {
       {modalOpen && selectedRoommate && (
         <div
           onClick={closeModal}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -219,7 +225,8 @@ const RoommateList = () => {
             </div>
 
             <p>
-              <strong>Name: </strong> {selectedRoommate.name || selectedRoommate.username || "N/A"}
+              <strong>Name: </strong>{" "}
+              {selectedRoommate.name || selectedRoommate.username || "N/A"}
             </p>
             <p>
               <strong>Location: </strong> {selectedRoommate.location}
@@ -228,10 +235,9 @@ const RoommateList = () => {
               <strong>Rent: </strong> {selectedRoommate.rent} TK
             </p>
             <p className="mt-4 whitespace-pre-wrap">
-              <strong>Description: </strong> {selectedRoommate.description || "No description available."}
+              <strong>Description: </strong>{" "}
+              {selectedRoommate.description || "No description available."}
             </p>
-
-            {/* Add any other details you want to show */}
 
             <div className="mt-6 text-right">
               <button

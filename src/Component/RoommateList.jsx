@@ -37,10 +37,10 @@ const RoommateList = () => {
       try {
         setLoading(true);
         const res = user?.email
-          ? await axios.get("http://localhost:3000/listings-by-email", {
+          ? await axios.get("https://roommate-finder-server-five-ashen.vercel.app/listings-by-email", {
               params: { email: user.email },
             })
-          : await axios.get("http://localhost:3000/listings-public");
+          : await axios.get("https://roommate-finder-server-five-ashen.vercel.app/listings-public");
 
         if (res.data.success && Array.isArray(res.data.data)) {
           setRoommates(res.data.data);
@@ -72,7 +72,7 @@ const RoommateList = () => {
 
     try {
       setDeletingId(id);
-      const res = await axios.delete(`http://localhost:3000/listings/${id}`);
+      const res = await axios.delete(`https://roommate-finder-server-five-ashen.vercel.app/listings/${id}`);
       if (res.data.success) {
         setRoommates((prev) => prev.filter((item) => item._id !== id));
         await Swal.fire("Deleted!", "Listing removed.", "success");

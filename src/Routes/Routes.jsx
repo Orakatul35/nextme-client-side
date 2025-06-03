@@ -11,7 +11,6 @@ import AllPostPage from "../Pages/AllPostPage";
 import AboutPage from "../Pages/AboutPage";
 import ContactPage from "../Pages/ContactPage";
 import ErrorPage from "../Pages/ErrorPage";
-
 const router = createBrowserRouter([
   {
     path: "/",
@@ -53,7 +52,7 @@ const router = createBrowserRouter([
       {
          path : "/contact",
          element : <ContactPage></ContactPage>
-      }
+      },
      
     ],
   },

@@ -51,7 +51,7 @@ const LoginSignup = () => {
         await updateProfile(result.user, { displayName: name, photoURL });
 
         // Save user to your backend
-        await fetch("http://localhost:3000/users", {
+        await fetch("https://roommate-finder-server-five-ashen.vercel.app/users", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -83,7 +83,7 @@ const LoginSignup = () => {
       const result = await signInWithPopup(auth, provider);
 
       // Save Google user to backend
-      await fetch("http://localhost:3000/users", {
+      await fetch("https://roommate-finder-server-five-ashen.vercel.app/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

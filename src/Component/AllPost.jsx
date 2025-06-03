@@ -13,7 +13,7 @@ const AllPost = () => {
   useEffect(() => {
     const fetchListings = async () => {
       try {
-        const res = await fetch('http://localhost:3000/listings');
+        const res = await fetch('https://roommate-finder-server-five-ashen.vercel.app/listings');
         if (!res.ok) throw new Error("Failed to fetch listings from MongoDB.");
         const data = await res.json();
 

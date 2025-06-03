@@ -23,7 +23,7 @@ const RoommateEditForm = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/listings/${id}`);
+        const res = await axios.get(`https://roommate-finder-server-five-ashen.vercel.app/listings/${id}`);
         if (res.data.success) {
           const data = res.data.data;
           setFormData({
@@ -58,7 +58,7 @@ const RoommateEditForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:3000/listings/${id}`, {
+      await axios.put(`https://roommate-finder-server-five-ashen.vercel.app/listings/${id}`, {
         ...formData,
         contactInfo: formData.contact,
         username: formData.name,

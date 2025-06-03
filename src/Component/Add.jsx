@@ -69,7 +69,7 @@ const Add = () => {
     }
 
     try {
-      const res = await axios.post("http://localhost:3000/listings", {
+      const res = await axios.post("https://roommate-finder-server-five-ashen.vercel.app/listings", {
         ...form,
         rent: Number(form.rent),
         username: user?.displayName || user?.email || "Anonymous",

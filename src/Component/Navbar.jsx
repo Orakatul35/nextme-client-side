@@ -66,7 +66,7 @@ const Navbar = () => {
           <div className="flex items-center gap-10">
             <div className="flex items-center gap-2">
               <img src={logo} alt="Room Logo" className="w-6 h-6" />
-              <span className="text-xl font-semibold">Room</span>
+              <span className="text-xl font-bold text-orange-800">Next <span className='text-xl font-semibold text-green-600'>Me</span></span>
             </div>
           </div>
 

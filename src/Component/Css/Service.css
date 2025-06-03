@@ -1,0 +1,27 @@
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 2px solid white;
+  white-space: nowrap;
+  max-width: 100%;
+  animation: typing 5s steps(40, end) infinite, blink 0.75s step-end infinite;
+}
+
+/* Typing Animation with Reset */
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+  80% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}

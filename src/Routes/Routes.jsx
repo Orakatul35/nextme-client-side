@@ -7,11 +7,16 @@ import ListingDetailsPage from "../Pages/ListingDetailsPage";
 import RoommateList from "../Component/RoommateList";
 import RoommateEditForm from "../Component/RoommateEditForm";
 import RoomMateEditPage from "../Pages/RoomMateEditPage";
+import AllPostPage from "../Pages/AllPostPage";
+import AboutPage from "../Pages/AboutPage";
+import ContactPage from "../Pages/ContactPage";
+import ErrorPage from "../Pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout></Layout>,
+    errorElement:<ErrorPage></ErrorPage>,
     children: [
       {
         index: true,
@@ -36,6 +41,18 @@ const router = createBrowserRouter([
       {
         path : "/edit-roommate/:id",
         element : <RoomMateEditPage></RoomMateEditPage>
+      },
+      {
+        path : "/allPost",
+        element : <AllPostPage></AllPostPage>
+      },
+      {
+        path : "/about",
+        element : <AboutPage></AboutPage>
+      },
+      {
+         path : "/contact",
+         element : <ContactPage></ContactPage>
       }
      
     ],

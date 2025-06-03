@@ -1,5 +1,5 @@
 import { FaHandshake, FaExchangeAlt, FaHome } from "react-icons/fa";
-
+import "./Css/Service.css"; 
 const Service = () => {
   return (
     <section className="bg-white">
@@ -8,7 +8,7 @@ const Service = () => {
         <div>
           <FaHandshake className="mx-auto mb-4 text-5xl text-orange-500" />
           <h3 className="mb-2 text-lg font-semibold text-orange-500 md:text-xl">Matching Lifestyles</h3>
-          <p className="flex justify-between text-sm text-gray-600 md:text-base">
+          <p className="text-sm text-gray-600 md:text-base">
             Find roommates that fit your preferences and lifestyle with personalized search results curated by our matching algorithm.
           </p>
         </div>
@@ -30,10 +30,10 @@ const Service = () => {
         </div>
       </div>
 
-      {/* Bottom Orange Banner */}
+      {/* Bottom Orange Banner with Typewriter Effect */}
       <div className="px-4 py-10 text-center text-white bg-orange-700">
         <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">
-          Finding a great roommate should be hassle free.
+          <span className="typewriter">Finding a great roommate should be hassle free.</span>
         </h2>
       </div>
     </section>

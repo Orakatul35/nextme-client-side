@@ -10,6 +10,8 @@ import {
   Plus,
   Pencil,
   Trash2,
+  Eye,
+  X, // for modal close icon
 } from "lucide-react";
 
 const RoommateList = () => {
@@ -17,6 +19,10 @@ const RoommateList = () => {
   const [loading, setLoading] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [user, setUser] = useState(null);
+
+  // Modal state
+  const [selectedRoommate, setSelectedRoommate] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const auth = getAuth();
 
@@ -81,6 +87,16 @@ const RoommateList = () => {
     }
   };
 
+  const openModal = (item) => {
+    setSelectedRoommate(item);
+    setModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setSelectedRoommate(null);
+    setModalOpen(false);
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white md:flex-row">
       {/* Sidebar */}
@@ -122,56 +138,112 @@ const RoommateList = () => {
         ) : roommates.length === 0 ? (
           <p className="text-lg">No listings found.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full overflow-hidden text-sm bg-white shadow-md md:text-base rounded-xl">
-              <thead className="text-white bg-green-600">
-                <tr>
-                  <th className="px-4 py-3 text-left">Title</th>
-                  <th className="px-4 py-3 text-left">Name</th>
-                  <th className="px-4 py-3 text-left">Location</th>
-                  <th className="px-4 py-3 text-left">Rent</th>
-                  <th className="px-4 py-3 text-left">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="text-gray-800 bg-green-50">
-                {roommates.map((item) => (
-                  <tr
-                    key={item._id}
-                    className="transition-colors duration-200 border-b border-gray-300 hover:bg-green-100"
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {roommates.map((item) => (
+              <div
+                key={item._id}
+                className="p-5 transition-shadow border border-gray-200 rounded-lg shadow-sm bg-green-50 hover:shadow-md"
+              >
+                <h3 className="mb-2 text-xl font-bold text-green-800">
+                  {item.title}
+                </h3>
+                <p className="text-gray-700">
+                  <span className="font-semibold">Name:</span>{" "}
+                  {item.name || item.username || "N/A"}
+                </p>
+                <p className="text-gray-700">
+                  <span className="font-semibold">Location:</span> {item.location}
+                </p>
+                <p className="mb-3 text-gray-700">
+                  <span className="font-semibold">Rent:</span> {item.rent} TK
+                </p>
+
+                <div className="flex flex-wrap gap-3 mt-3">
+                  <Link
+                    to={`/edit-roommate/${item._id}`}
+                    className="inline-flex items-center px-3 py-1 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700"
                   >
-                    <td className="px-4 py-3 font-medium">{item.title}</td>
-                    <td className="px-4 py-3">
-                      {item.name || item.username || "N/A"}
-                    </td>
-                    <td className="px-4 py-3">{item.location}</td>
-                    <td className="px-4 py-3">{item.rent} TK</td>
-                    <td className="px-4 py-3">
-                      <div className="flex space-x-3">
-                        <Link to={`/edit-roommate/${item._id}`}>
-                          <span className="text-blue-600 hover:text-blue-800">
-                            <Pencil className="w-5 h-5" />
-                          </span>
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(item._id)}
-                          disabled={deletingId === item._id}
-                          className={
-                            deletingId === item._id
-                              ? "text-gray-400 cursor-not-allowed"
-                              : "text-red-600 hover:text-red-800"
-                          }
-                        >
-                          <Trash2 className="w-5 h-5" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    <Pencil className="w-4 h-4 mr-1" />
+                    Edit
+                  </Link>
+
+                  <button
+                    onClick={() => handleDelete(item._id)}
+                    disabled={deletingId === item._id}
+                    className={`inline-flex items-center px-3 py-1 text-sm font-medium text-white rounded ${
+                      deletingId === item._id
+                        ? "bg-gray-400 cursor-not-allowed"
+                        : "bg-red-600 hover:bg-red-700"
+                    }`}
+                  >
+                    <Trash2 className="w-4 h-4 mr-1" />
+                    Delete
+                  </button>
+
+                  {/* Replace Link with button to open modal */}
+                  <button
+                    onClick={() => openModal(item)}
+                    className="inline-flex items-center px-3 py-1 text-sm font-medium text-white bg-green-600 rounded hover:bg-green-700"
+                  >
+                    <Eye className="w-4 h-4 mr-1" />
+                    View Details
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </main>
+
+      {/* Modal */}
+      {modalOpen && selectedRoommate && (
+        <div
+          onClick={closeModal}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg p-6 bg-white rounded-lg shadow-lg"
+          >
+            <div className="flex justify-between mb-4">
+              <h3 className="text-xl font-bold text-green-800">
+                {selectedRoommate.title}
+              </h3>
+              <button
+                onClick={closeModal}
+                className="text-gray-500 hover:text-gray-700"
+                aria-label="Close modal"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <p>
+              <strong>Name: </strong> {selectedRoommate.name || selectedRoommate.username || "N/A"}
+            </p>
+            <p>
+              <strong>Location: </strong> {selectedRoommate.location}
+            </p>
+            <p>
+              <strong>Rent: </strong> {selectedRoommate.rent} TK
+            </p>
+            <p className="mt-4 whitespace-pre-wrap">
+              <strong>Description: </strong> {selectedRoommate.description || "No description available."}
+            </p>
+
+            {/* Add any other details you want to show */}
+
+            <div className="mt-6 text-right">
+              <button
+                onClick={closeModal}
+                className="px-4 py-2 font-semibold text-white bg-green-600 rounded hover:bg-green-700"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -91,6 +91,11 @@ const Navbar = () => {
                 My Listening
               </NavLink>
             </li>
+             <li>
+              <NavLink to="/allpost" className={navLinkClass}>
+               All Post
+              </NavLink>
+            </li>
           </ul>
 
           <div className="items-center hidden gap-4 md:flex">

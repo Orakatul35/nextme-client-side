@@ -102,7 +102,7 @@ const LoginSignup = () => {
   };
 
   return (
-    <div className="relative mt-26 max-w-[900px] mx-auto rounded-2xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row min-h-[480px]">
+    <div className="relative my-8  max-w-[900px] mx-auto rounded-2xl overflow-hidden shadow-xl bg-white flex flex-col md:flex-row min-h-[480px]">
       {/* Left Panel */}
       <div className="w-full md:w-[260px] bg-gradient-to-b from-green-700 to-green-500 text-white p-6 md:p-8 flex flex-col justify-center items-center">
         <div className="text-center">
